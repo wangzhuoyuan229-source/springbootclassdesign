@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:${DB_PORT:3306}/skillloop?characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: ${DB_USER:skillloop}
+    password: ${DB_PASSWORD}
+  sql.init.mode: always
+  data.redis.port: ${REDIS_PORT:6379}
+  cache.redis:
+    time-to-live: 10m
+    key-prefix: "skillloop:"
+  servlet.multipart.max-file-size: 1MB
+loop:
+  average-weight: 0.6
+  invite-minutes: 1440
