@@ -1,4 +1,26 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>登录 · 技能环｜基于 Spring Boot 的校园技能交换平台</title><link rel="stylesheet" href="/style.css">
-<main class="login"><strong>◉ 技能环</strong><h1>教一门所长，<br>学一门所爱。</h1>
-<p th:if="${param.error}">账号或密码有误，或账号已停用</p><p th:if="${param.joined}">注册成功，请登录</p><p th:if="${param.invalid}">名称重复或格式不符</p>
-<form th:action="@{/login}" method="post"><input required name="username" placeholder="用户名 · 2–24 位文字、数字或下划线"><input type="password" required name="password" placeholder="密码 · 至少 8 位"><button>登录</button><button class="light" formaction="/join">注册新账号</button></form></main></html>
+<!doctype html>
+<!-- 【组员四·页面设计｜接口联调对应组员二】登录/注册页面模板：th:action 生成表单和 CSRF，th:if 显示注册/登录提示。 -->
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>登录 · 技能环｜基于 Spring Boot 的校园技能交换平台</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="login">
+    <strong><img src="/skill-loop.png" alt="" width="32" height="32"> 技能环</strong>
+    <h1>教一门所长，<br>学一门所爱。</h1>
+    <p th:if="${param.error}">账号或密码有误，或账号已停用</p>
+    <p th:if="${param.joined}">注册成功，请登录</p>
+    <p th:if="${param.invalid}">名称重复或格式不符</p>
+    <!--/* 组员四答辩：两个按钮共用用户名和密码框。登录沿用表单的 action，注册按钮用 formaction 覆盖地址，两个请求都用 POST。 */-->
+    <form th:action="@{/login}" method="post">
+      <input required name="username" placeholder="用户名 · 2–24 位文字、数字或下划线">
+      <input type="password" required name="password" placeholder="密码 · 至少 8 位">
+      <button>登录</button>
+      <button class="light" formaction="/join">注册新账号</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,3 +1,38 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="csrf" th:content="${_csrf.token}"><title>技能环｜基于 Spring Boot 的校园技能交换平台</title><link rel="stylesheet" href="/style.css">
-<nav><strong>◉ 技能环</strong><a href="#explore">探索</a><a href="#match">智能匹配</a><a href="#rings">我的技能环</a><a href="#profile">个人中心</a><a id="manage" hidden href="#admin">管理</a><form th:action="@{/logout}" method="post"><button class="light">退出登录</button></form></nav>
-<main id="app">正在读取技能…</main><dialog id="modal"></dialog><script src="/ui.js"></script></html>
+<!doctype html>
+<!-- 【组员四·页面设计｜前端交互】主页面 Thymeleaf 外壳：输出 CSRF meta、导航、弹窗容器，并加载模块化脚本；数据由 /data 动态获取。 -->
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <!--/* 组员四答辩：模板在服务端生成这个字段，浏览器中的 core.js 再读取它加入写请求的请求头。登录身份和防跨站请求校验分工不同。 */-->
+  <meta name="csrf" th:content="${_csrf.token}">
+  <title>技能环｜基于 Spring Boot 的校园技能交换平台</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <strong><img src="/skill-loop.png" alt="" width="32" height="32"> 技能环</strong>
+    <a hidden href="#explore">探索</a>
+    <a hidden href="#match">智能匹配</a>
+    <a hidden href="#rings">我的技能环</a>
+    <a hidden href="#profile">个人中心</a>
+    <a hidden data-admin href="#admin">审核中心</a>
+    <a hidden data-admin href="#people">用户与评价</a>
+    <a hidden data-admin href="#offers">需求管理</a>
+    <a hidden data-admin href="#skills">技能分类</a>
+    <a hidden data-admin href="#history">信用流水</a>
+    <form th:action="@{/logout}" method="post"><button class="light">退出登录</button></form>
+  </nav>
+  <main id="app">正在读取技能…</main>
+  <dialog id="modal"></dialog>
+
+  <!-- 【组员四·前端交互】按依赖顺序加载 classic 脚本：core 提供状态/工具 → 各业务页面 → app 启动路由。 -->
+  <script src="/js/core.js"></script>
+  <script src="/js/offers.js"></script>
+  <script src="/js/matching.js"></script>
+  <script src="/js/circles.js"></script>
+  <script src="/js/profile.js"></script>
+  <script src="/js/admin.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

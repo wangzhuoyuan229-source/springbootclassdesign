@@ -1,14 +1,32 @@
+# 【组员一·技术架构/系统集成】Spring Boot 与 MySQL、JPA、Redis、Spring Cache 的集成配置。
+# 数据库连接、SQL 初始化编码、JPA 行为、Redis 缓存及业务权重参数均在此统一配置。
 spring:
   datasource:
     url: jdbc:mysql://127.0.0.1:${DB_PORT:3306}/skillloop?characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
     username: ${DB_USER:skillloop}
     password: ${DB_PASSWORD}
-  sql.init.mode: always
-  data.redis.port: ${REDIS_PORT:6379}
+  sql:
+    init:
+      # 答辩：启动时执行 schema.sql，建表语句有 IF NOT EXISTS。已有表会保留，修改建表语句不会自动更新旧表结构。
+      mode: always
+      encoding: UTF-8
+  jpa:
+    open-in-view: false
+    hibernate:
+      # 表结构由 schema.sql 维护，Hibernate 只负责实体映射，不自动建表或改表。
+      # none 表示 Hibernate 不负责自动建表或改表。若实体新增字段，需要同时核对实际表结构。
+      ddl-auto: none
+  data:
+    redis:
+      port: ${REDIS_PORT:6379}
+      # 本项目只用 Redis 做 Spring Cache，不使用 Redis Repository，关闭扫描以消除多模块提示。
+      repositories:
+        enabled: false
   cache.redis:
+    # 10m 是缓存条目的有效期。邀请期限看 invite-minutes，两者单位和用途不同。
     time-to-live: 10m
     key-prefix: "skillloop:"
-  servlet.multipart.max-file-size: 1MB
+  servlet.multipart.max-file-size: 1MB # 【组员二·个人信息】头像上传的单个文件大小上限
 loop:
-  average-weight: 0.6
-  invite-minutes: 1440
+  average-weight: 0.6 # 【组员一·智能匹配算法】三人环推荐分中平均信用分的权重（最低信用分权重为 1-0.6）
+  invite-minutes: 1440 # 【组员三·技能环邀请】待确认邀请的有效时长（分钟）
