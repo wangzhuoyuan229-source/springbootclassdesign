@@ -12,6 +12,8 @@ class MatchingServiceTest {
         return new OfferView(id, uid, teach, learn, "用户" + uid, score, "");
     }
 
+    // 【组员一·答辩 6/6】先读 offer 的五个参数：需求编号、用户编号、教什么、学什么、信用分。
+    // 对照下面四条输入手算两条路径，再看断言。测试里需求编号和用户编号恰好相同，实际含义不同。
     // 【组员四·测试讲解｜组员一·算法】先准备需求，再调用 rank，最后用 assertEquals 对比预期与实际。
     // 只看结果数量不够：还要核对路径的编号顺序、推荐分和排名。1e-9 是比较浮点数时允许的误差。
     @Test
@@ -25,6 +27,8 @@ class MatchingServiceTest {
 
         List<MatchResult> result = MatchingService.rank(offers, 1, 0.6);
 
+        // 第一个断言检查数量；后面按顺序取需求编号，验证教学方向和排名。小王自己的 80 分不参与评分。
+        // 93.6 和 90 是这组固定输入的预期结果。实际演示时，完成教学后的信用变化会影响新一轮推荐。
         assertEquals(2, result.size());
         assertEquals(List.of(1, 2, 3), result.get(0).path().stream().map(OfferView::id).toList());
         assertEquals(3, result.get(0).path().size());

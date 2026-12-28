@@ -9,6 +9,8 @@ import jakarta.persistence.Table;
 
 /**
  * 【组员二·需求管理｜数据库设计组员一】offer 表 JPA 实体：一条交换需求。
+ * 【组员一·JPA 追问】@Entity 声明实体，@Table 指定表，@Id 标识主键，@Column 将 giveId 映射到 give_id。
+ * 对照 OfferRepository.findAvailable，JPQL 用实体属性 o.giveId，查询结果中的对应值就是算法读取的 teach()。
  */
 @Entity
 @Table(name = "offer")

@@ -23,7 +23,8 @@ spring:
       repositories:
         enabled: false
   cache.redis:
-    # 10m 是缓存条目的有效期。邀请期限看 invite-minutes，两者单位和用途不同。
+    # 【组员一·缓存追问】分类列表缓存 10 分钟。CatalogService.list 用 @Cacheable，分类变更后用 @CacheEvict 清缓存。
+    # 过期或清除后，下次读取会重新查询 MySQL。邀请期限另由 invite-minutes 控制。
     time-to-live: 10m
     key-prefix: "skillloop:"
   servlet.multipart.max-file-size: 1MB # 【组员二·个人信息】头像上传的单个文件大小上限

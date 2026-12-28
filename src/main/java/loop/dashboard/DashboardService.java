@@ -64,6 +64,7 @@ public class DashboardService {
      */
     @Transactional
     public Map<String, Object> load(Principal principal) {
+        // 【组员一·答辩 4/6】先处理失效邀请，再查可用需求。否则已经过期的邀请可能还占着小王的需求。
         // 为什么读取也开事务？加载页面可能先把过期邀请标成已超时并释放需求，所以这一步也可能写数据库。
         expiryService.expire();
         int userId = currentUserService.requireUserId(principal);
@@ -77,7 +78,8 @@ public class DashboardService {
         data.put("skills", catalogService.list());
         data.put("offers", offerService.available());
         data.put("people", profileService.people());
-        // 【组员一】当前用户可发起的推荐组合。
+        // 【组员一】停在下面这一行。右边 match(userId) 计算组合，左边 matches 对应 matching.js 的 d.matches。
+        // 点进 match 看算法。返回这里后，再看末尾 if (admin) 怎样限制统计和举报数据的返回范围。
         data.put("matches", matchingService.match(userId));
         // 【组员三】技能环、教学任务、信用流水、评价及管理员专属的统计和举报。
         data.put("rings", circleService.ringsFor(userId));
